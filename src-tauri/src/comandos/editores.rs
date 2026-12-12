@@ -20,7 +20,9 @@ pub fn anadir_editor(
 ) -> Resultado<PreferenciasEditor> {
     despachar(
         &app,
-        estado.app().anadir_editor(&id, &nombre, &comando, plantilla)?,
+        estado
+            .app()
+            .anadir_editor(&id, &nombre, &comando, plantilla)?,
     )
 }
 

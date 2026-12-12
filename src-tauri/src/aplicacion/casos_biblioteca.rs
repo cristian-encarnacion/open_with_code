@@ -18,7 +18,8 @@ impl<'a, R: RepositorioBloques, S: Sistema> Aplicacion<'a, R, S> {
     }
 
     pub fn agregar_raiz(&self, ruta: &Path) -> Resultado<Salida<Biblioteca>> {
-        let biblioteca = ServicioBiblioteca::new(self.repositorio, self.sistema).agregar_raiz(ruta)?;
+        let biblioteca =
+            ServicioBiblioteca::new(self.repositorio, self.sistema).agregar_raiz(ruta)?;
         Ok(Salida::con_eventos(biblioteca, vec!["biblioteca_cambiada"]))
     }
 
@@ -26,8 +27,8 @@ impl<'a, R: RepositorioBloques, S: Sistema> Aplicacion<'a, R, S> {
         if ruta.trim().is_empty() {
             return Err(ErrorApp::nuevo("validacion", "Falta la ruta de la carpeta"));
         }
-        let biblioteca = ServicioBiblioteca::new(self.repositorio, self.sistema)
-            .quitar_raiz(Path::new(ruta))?;
+        let biblioteca =
+            ServicioBiblioteca::new(self.repositorio, self.sistema).quitar_raiz(Path::new(ruta))?;
         Ok(Salida::con_eventos(biblioteca, vec!["biblioteca_cambiada"]))
     }
 
@@ -41,11 +42,7 @@ impl<'a, R: RepositorioBloques, S: Sistema> Aplicacion<'a, R, S> {
         Ok(Salida::con_eventos(proyecto, vec!["biblioteca_cambiada"]))
     }
 
-    pub fn buscar_proyectos(
-        &self,
-        consulta: &str,
-        raiz: Option<&str>,
-    ) -> Resultado<Vec<Proyecto>> {
+    pub fn buscar_proyectos(&self, consulta: &str, raiz: Option<&str>) -> Resultado<Vec<Proyecto>> {
         let limpia = consulta.trim();
         if limpia.chars().count() > MAX_CONSULTA {
             return Err(ErrorApp::nuevo(

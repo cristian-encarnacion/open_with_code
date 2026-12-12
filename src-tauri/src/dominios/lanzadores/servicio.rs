@@ -30,7 +30,12 @@ impl Lanzador for Editor {
         &self.id
     }
     fn crear(id: String, nombre: String, comando: String, plantilla: Vec<String>) -> Self {
-        Self { id, nombre, comando, plantilla }
+        Self {
+            id,
+            nombre,
+            comando,
+            plantilla,
+        }
     }
     fn lista(biblioteca: &Biblioteca) -> &[Self] {
         &biblioteca.editores
@@ -45,7 +50,10 @@ impl Lanzador for Editor {
         ajustes.editor = id;
     }
     fn empaquetar(editores: Vec<Self>, preferido: String) -> Self::Preferencias {
-        PreferenciasEditor { editores, preferido }
+        PreferenciasEditor {
+            editores,
+            preferido,
+        }
     }
 }
 
@@ -57,7 +65,12 @@ impl Lanzador for Terminal {
         &self.id
     }
     fn crear(id: String, nombre: String, comando: String, plantilla: Vec<String>) -> Self {
-        Self { id, nombre, comando, plantilla }
+        Self {
+            id,
+            nombre,
+            comando,
+            plantilla,
+        }
     }
     fn lista(biblioteca: &Biblioteca) -> &[Self] {
         &biblioteca.terminales
@@ -72,7 +85,10 @@ impl Lanzador for Terminal {
         ajustes.terminal = id;
     }
     fn empaquetar(terminales: Vec<Self>, preferido: String) -> Self::Preferencias {
-        PreferenciasTerminal { terminales, preferido }
+        PreferenciasTerminal {
+            terminales,
+            preferido,
+        }
     }
 }
 
@@ -106,7 +122,10 @@ impl<'a, R: RepositorioBloques, L: Lanzador> ServicioLanzadores<'a, R, L> {
     ) -> Resultado<L::Preferencias> {
         let item = construir::<L>(id, nombre, comando, plantilla)?;
         let mut biblioteca = self.repositorio.leer::<Biblioteca>()?.datos;
-        if L::lista(&biblioteca).iter().any(|actual| actual.id() == item.id()) {
+        if L::lista(&biblioteca)
+            .iter()
+            .any(|actual| actual.id() == item.id())
+        {
             return Err(ErrorApp::nuevo(
                 "validacion",
                 format!("Ya existe un {} con ese id", L::TIPO),
@@ -198,7 +217,9 @@ fn construir<L: Lanzador>(
     }
     if plantilla.is_empty()
         || plantilla.len() > MAX_ARGUMENTOS
-        || plantilla.iter().any(|arg| arg.chars().count() > MAX_ARGUMENTO)
+        || plantilla
+            .iter()
+            .any(|arg| arg.chars().count() > MAX_ARGUMENTO)
     {
         return Err(ErrorApp::nuevo(
             "validacion",
@@ -209,7 +230,10 @@ fn construir<L: Lanzador>(
         id.trim().to_owned(),
         nombre.trim().to_owned(),
         comando.trim().to_owned(),
-        plantilla.into_iter().map(|arg| arg.trim().to_owned()).collect(),
+        plantilla
+            .into_iter()
+            .map(|arg| arg.trim().to_owned())
+            .collect(),
     );
     item.validar()?;
     Ok(item)

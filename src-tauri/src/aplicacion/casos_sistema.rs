@@ -41,7 +41,11 @@ impl<'a, R: RepositorioBloques, S: Sistema> Aplicacion<'a, R, S> {
         ServicioRespaldo::new(self.repositorio).importar(contenido)?;
         Ok(Salida::con_eventos(
             (),
-            vec!["biblioteca_cambiada", "ajustes_cambiados", "temas_cambiados"],
+            vec![
+                "biblioteca_cambiada",
+                "ajustes_cambiados",
+                "temas_cambiados",
+            ],
         ))
     }
 
@@ -49,7 +53,11 @@ impl<'a, R: RepositorioBloques, S: Sistema> Aplicacion<'a, R, S> {
         ServicioRespaldo::new(self.repositorio).restablecer()?;
         Ok(Salida::con_eventos(
             (),
-            vec!["biblioteca_cambiada", "ajustes_cambiados", "temas_cambiados"],
+            vec![
+                "biblioteca_cambiada",
+                "ajustes_cambiados",
+                "temas_cambiados",
+            ],
         ))
     }
 }
