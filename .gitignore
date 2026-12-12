@@ -1,0 +1,39 @@
+# Dependencias
+node_modules/
+.pnpm-store/
+bun.lock
+
+# Salidas de compilación
+dist/
+dist-ssr/
+*.tsbuildinfo
+.vite/
+
+# Tauri / Rust
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Agentes / herramientas locales
+.opencode/
+.claude/

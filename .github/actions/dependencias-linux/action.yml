@@ -1,0 +1,21 @@
+name: Dependencias de Linux
+description: Instala las bibliotecas del sistema que necesita Tauri para compilar y empaquetar.
+
+runs:
+  using: composite
+  steps:
+    - name: Instalar dependencias del sistema
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y \
+          libwebkit2gtk-4.1-dev \
+          build-essential \
+          curl \
+          wget \
+          file \
+          libxdo-dev \
+          libssl-dev \
+          libayatana-appindicator3-dev \
+          librsvg2-dev \
+          rpm

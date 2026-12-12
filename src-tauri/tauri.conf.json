@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Open With Code",
+  "version": null,
+  "identifier": "com.kivoratc.openwithcode",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:3000",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: http://asset.localhost; style-src 'self' 'unsafe-inline'; font-src 'self' asset: http://asset.localhost; connect-src 'self' ipc: http://ipc.localhost"
+    },
+    "windows": [
+      {
+        "label": "principal",
+        "title": "Open With Code",
+        "width": 800,
+        "height": 600,
+        "minWidth": 800,
+        "minHeight": 600,
+        "center": true,
+        "resizable": true,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": false
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "rpm", "appimage"],
+    "icon": [
+      "icons/hicolor/16x16/apps/open-with-code.png",
+      "icons/hicolor/22x22/apps/open-with-code.png",
+      "icons/hicolor/24x24/apps/open-with-code.png",
+      "icons/32x32.png",
+      "icons/hicolor/48x48/apps/open-with-code.png",
+      "icons/64x64.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/hicolor/256x256/apps/open-with-code.png",
+      "icons/icon.png"
+    ],
+    "shortDescription": "Lanza proyectos con el editor y terminal elegidos",
+    "longDescription": "Aplicación de escritorio para Linux que abre proyectos de desarrollo con el editor y el terminal configurados.",
+    "category": "DeveloperTool",
+    "licenseFile": "../LICENSE"
+  }
+}
