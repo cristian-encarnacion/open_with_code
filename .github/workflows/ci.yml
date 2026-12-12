@@ -25,17 +25,20 @@ jobs:
         with:
           node-version: 22
 
+      - name: Instalar pnpm
+        run: corepack enable
+
       - name: Instalar dependencias
-        run: npm install
+        run: pnpm install --frozen-lockfile
 
       - name: Instalar rustfmt
         run: rustup component add rustfmt
 
       - name: Verificar tipos de interfaz
-        run: npm run lint
+        run: pnpm run lint
 
       - name: Compilar la interfaz
-        run: npm run build
+        run: pnpm run build
 
       - name: Comprobar el formato
         run: cargo fmt --check --manifest-path src-tauri/Cargo.toml
@@ -62,8 +65,11 @@ jobs:
         with:
           node-version: 22
 
+      - name: Instalar pnpm
+        run: corepack enable
+
       - name: Instalar dependencias
-        run: npm install
+        run: pnpm install --frozen-lockfile
 
       - name: Cachear Rust
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -76,7 +82,7 @@ jobs:
           restore-keys: ${{ runner.os }}-cargo-
 
       - name: Generar los paquetes
-        run: npm run tauri build -- --bundles deb,rpm,appimage
+        run: pnpm run tauri build -- --bundles deb,rpm,appimage
 
       - name: Subir los paquetes
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
