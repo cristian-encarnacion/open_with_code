@@ -19,22 +19,22 @@ La sección «Themes» del gestor importa temas desde un JSON con `id`, `nombre`
 
 - Linux con WebKitGTK 2 y GTK 3.
 - Rust 1.90 o superior.
-- Node.js 22+ y npm.
-- Herramientas de compilación de Tauri 2 (`npx tauri info` muestra qué falta).
+- Node.js 22+ y pnpm.
+- Herramientas de compilación de Tauri 2 (`pnpm tauri info` muestra qué falta).
 
 ## Desarrollo
 
 ```bash
-npm install
-npm run tauri dev
+pnpm install
+pnpm tauri dev
 ```
 
 Para ejecutar únicamente la vista web en modo desarrollo (puerto `3000`) o comprobar tipos y compilación:
 
 ```bash
-npm run dev
-npm run lint
-npm run build
+pnpm dev
+pnpm lint
+pnpm build
 ```
 
 Para ejecutar las pruebas de Rust:
@@ -58,7 +58,7 @@ La aplicación queda esperando en segundo plano. Al ejecutarla de nuevo desde el
 Para generar los paquetes Linux (`.deb`, `.rpm` y `.AppImage`):
 
 ```bash
-npm run tauri build -- --bundles deb,rpm,appimage
+pnpm tauri build -- --bundles deb,rpm,appimage
 ```
 
 Los archivos quedan en `src-tauri/target/release/bundle/`. La versión del paquete sale de `src-tauri/Cargo.toml`. El flujo de [CI](.github/workflows/ci.yml) ejecuta las comprobaciones en cada pull request y genera los mismos paquetes en Linux.
