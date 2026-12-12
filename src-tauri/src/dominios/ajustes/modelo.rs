@@ -11,7 +11,6 @@ pub struct CambiosAjustes {
     pub tema_personalizado: Option<String>,
     pub ocultar_al_perder_foco: Option<bool>,
     pub animaciones: Option<bool>,
-    pub configuracion_inicial: Option<bool>,
     pub idioma: Option<Idioma>,
     pub accion_enter: Option<AccionEnter>,
 }
@@ -52,7 +51,6 @@ pub struct Ajustes {
     pub tema_personalizado: Option<String>,
     pub ocultar_al_perder_foco: bool,
     pub animaciones: bool,
-    pub configuracion_inicial: bool,
     pub idioma: Idioma,
     pub editor: String,
     pub terminal: String,
@@ -67,7 +65,6 @@ impl Default for Ajustes {
             tema_personalizado: None,
             ocultar_al_perder_foco: false,
             animaciones: true,
-            configuracion_inicial: false,
             idioma: Idioma::Español,
             editor: "code".into(),
             terminal: "gnome-terminal".into(),

@@ -28,10 +28,21 @@ impl<'a, R: RepositorioBloques, S: Sistema> ServicioProyectos<'a, R, S> {
     pub fn preparar(&self, ruta: &str) -> Resultado<Apertura> {
         let (destino, biblioteca) = ruta_proyecto(self.repositorio, self.sistema, ruta)?;
         let ajustes = self.repositorio.leer::<Ajustes>()?.datos;
+        let editor_id = biblioteca
+            .proyectos
+            .get(&destino)
+            .and_then(|metadatos| metadatos.editor.as_deref())
+            .unwrap_or(&ajustes.editor);
         let editor = biblioteca
             .editores
             .iter()
-            .find(|editor| editor.id == ajustes.editor)
+            .find(|editor| editor.id == editor_id)
+            .or_else(|| {
+                biblioteca
+                    .editores
+                    .iter()
+                    .find(|editor| editor.id == ajustes.editor)
+            })
             .or_else(|| biblioteca.editores.first())
             .ok_or_else(|| ErrorApp::nuevo("editor", "No hay editores configurados"))?;
         editor.validar()?;

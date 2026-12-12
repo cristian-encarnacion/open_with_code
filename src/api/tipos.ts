@@ -84,7 +84,6 @@ export interface Ajustes {
   tema_personalizado: string | null;
   ocultar_al_perder_foco: boolean;
   animaciones: boolean;
-  configuracion_inicial: boolean;
   idioma: Idioma;
   editor: string;
   terminal: string;
@@ -96,7 +95,6 @@ export interface CambiosAjustes {
   tema_personalizado?: string | null;
   ocultar_al_perder_foco?: boolean;
   animaciones?: boolean;
-  configuracion_inicial?: boolean;
   idioma?: Idioma;
   accion_enter?: AccionEnter;
 }

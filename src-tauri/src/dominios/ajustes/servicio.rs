@@ -42,9 +42,6 @@ impl<'a, R: RepositorioBloques> ServicioAjustes<'a, R> {
         if let Some(valor) = cambios.animaciones {
             ajustes.animaciones = valor;
         }
-        if let Some(valor) = cambios.configuracion_inicial {
-            ajustes.configuracion_inicial = valor;
-        }
         if let Some(idioma) = cambios.idioma {
             ajustes.idioma = idioma;
         }

@@ -137,7 +137,6 @@ export function esAjustes(dato: unknown): dato is Ajustes {
     esOpcional(dato.tema_personalizado, esTexto) &&
     typeof dato.ocultar_al_perder_foco === "boolean" &&
     typeof dato.animaciones === "boolean" &&
-    typeof dato.configuracion_inicial === "boolean" &&
     esIdioma(dato.idioma) &&
     esTexto(dato.editor) &&
     esTexto(dato.terminal) &&

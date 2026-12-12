@@ -75,7 +75,6 @@ export function estadoInicial(): EstadoSimulado {
       tema_personalizado: null,
       ocultar_al_perder_foco: false,
       animaciones: true,
-      configuracion_inicial: true,
       idioma: "es",
       editor: "code",
       terminal: "gnome-terminal",

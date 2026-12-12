@@ -1,5 +1,7 @@
 use open_with_code_lib::almacenamiento::Almacenamiento;
-use open_with_code_lib::dominios::ajustes::{CambiosAjustes, Idioma, ServicioAjustes, TemaPreferencia};
+use open_with_code_lib::dominios::ajustes::{
+    CambiosAjustes, Idioma, ServicioAjustes, TemaPreferencia,
+};
 
 fn escenario() -> (tempfile::TempDir, Almacenamiento) {
     let temporal = tempfile::tempdir().expect("temporal de prueba");
@@ -18,7 +20,6 @@ fn lee_los_valores_por_defecto() {
     assert_eq!(ajustes.tema, TemaPreferencia::Sistema);
     assert!(!ajustes.ocultar_al_perder_foco);
     assert!(ajustes.animaciones);
-    assert!(!ajustes.configuracion_inicial);
     assert_eq!(ajustes.idioma, Idioma::Español);
     assert_eq!(ajustes.editor, "code");
     assert_eq!(ajustes.terminal, "gnome-terminal");
@@ -50,7 +51,6 @@ fn persiste_todos_los_ajustes_al_reabrir() {
             tema: Some(TemaPreferencia::Claro),
             ocultar_al_perder_foco: Some(true),
             animaciones: Some(false),
-            configuracion_inicial: Some(true),
             ..Default::default()
         })
         .expect("guarda ajustes");
@@ -63,7 +63,6 @@ fn persiste_todos_los_ajustes_al_reabrir() {
     assert_eq!(ajustes.tema, TemaPreferencia::Claro);
     assert!(ajustes.ocultar_al_perder_foco);
     assert!(!ajustes.animaciones);
-    assert!(ajustes.configuracion_inicial);
 }
 
 #[test]
