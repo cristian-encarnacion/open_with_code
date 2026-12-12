@@ -65,4 +65,4 @@ Los archivos quedan en `src-tauri/target/release/bundle/`. La versión del paque
 
 ## Licencia
 
-Copyright (c) 2026 Kivora TC. Todos los derechos reservados. Ver [LICENSE](LICENSE).
+Copyright (c) 2026 Cristian Encarnación. Distribuido bajo la licencia MIT. Ver [LICENSE](LICENSE).
